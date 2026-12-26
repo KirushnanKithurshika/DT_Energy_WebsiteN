@@ -1,7 +1,7 @@
 :HL["/_next/static/chunks/1o4zjcpqm5lt6.css","style"]
 :HC["/",""]
-:HL["/_next/static/chunks/2fdyz1w0vs60t.css","style"]
+:HL["/_next/static/chunks/2b21d5fr3alme.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"solar-calculator","h":64,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"si","s":["bill-calculator","careers","contact","partners","products","projects","services","solar-calculator","solar-check"]},"h":131120,"c":"$Q2"}]]
-0:{"b":"SaYZK_smwggEg3L_mcv_3","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"wych8KwynIosiiCnHgSPf","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
