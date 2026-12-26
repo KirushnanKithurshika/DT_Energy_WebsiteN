@@ -71,10 +71,11 @@ export function SolarHouse({ text }: { text: Messages["solarHouse"] }) {
           <picture>
             <source
               media="(max-width: 960px) and (max-aspect-ratio: 5/4)"
-              srcSet="/images/solar-house-mobile.webp"
+              srcSet="/images/solar-house-mobile.webp, /images/solar-house-mobile-sharp.webp 1.5x"
             />
             <img
               src="/images/solar-house.webp"
+              srcSet="/images/solar-house.webp, /images/solar-house-sharp.webp 1.5x"
               alt={fill(text.description, { size: capacityKw, units: wholeDay })}
               fetchPriority="high"
             />

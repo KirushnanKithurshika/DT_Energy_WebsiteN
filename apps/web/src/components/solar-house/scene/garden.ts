@@ -43,28 +43,57 @@ const palms: readonly Palm[] = [
   { foot: [4.4, 0, -6.8], height: 7.7, lean: 0.9 },
 ];
 
-function grassTexture(): CanvasTexture {
-  const random = repeatableRandom(11);
+/** A square that repeats without a seam. What crosses one of its sides comes back on the other. */
+function seamless(
+  size: number,
+  background: string,
+  draw: (context: CanvasRenderingContext2D) => void,
+): CanvasTexture {
   const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 256;
+  canvas.width = canvas.height = size;
   const context = canvas.getContext("2d")!;
-  context.fillStyle = "#cdd0be";
-  context.fillRect(0, 0, 256, 256);
-  for (let number = 0; number < 2600; number++) {
-    context.strokeStyle = `hsl(${random(60, 90)} ${random(6, 22)}% ${random(60, 98)}% / 0.45)`;
-    context.lineWidth = random(1, 2.4);
-    const [x, y] = [random(0, 256), random(0, 256)];
-    context.beginPath();
-    context.moveTo(x, y);
-    context.lineTo(x + random(-5, 5), y - random(4, 12));
-    context.stroke();
-  }
+  context.fillStyle = background;
+  context.fillRect(0, 0, size, size);
+  draw(context);
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
   texture.wrapS = texture.wrapT = RepeatWrapping;
-  texture.repeat.set(170, 170);
-  texture.anisotropy = 4;
+  texture.anisotropy = 16;
   return texture;
+}
+
+function grassTexture(): CanvasTexture {
+  const random = repeatableRandom(11);
+  const texture = seamless(512, "#b9c0a4", (context) => {
+    for (let number = 0; number < 9000; number++) {
+      context.strokeStyle = `hsl(${random(60, 95)} ${random(8, 30)}% ${random(46, 100)}% / 0.5)`;
+      context.lineWidth = random(1, 2.6);
+      const [x, y] = [random(0, 512), random(0, 512)];
+      const [bend, long] = [random(-7, 7), random(7, 20)];
+      for (const below of y < long ? [0, 512] : [0]) {
+        context.beginPath();
+        context.moveTo(x, y + below);
+        context.lineTo(x + bend, y + below - long);
+        context.stroke();
+      }
+    }
+  });
+  texture.repeat.set(150, 150);
+  return texture;
+}
+
+/** Sandy earth with small stones. */
+function earthTexture(): CanvasTexture {
+  const random = repeatableRandom(17);
+  return seamless(512, "#c9c4bd", (context) => {
+    for (let number = 0; number < 5200; number++) {
+      context.fillStyle = `hsl(${random(15, 40)} ${random(5, 25)}% ${random(52, 100)}% / 0.5)`;
+      const size = number % 40 ? random(0.8, 2.6) : random(3, 6);
+      context.beginPath();
+      context.ellipse(random(6, 506), random(6, 506), size, size * 0.7, random(0, 3), 0, 7);
+      context.fill();
+    }
+  });
 }
 
 /** The lawn, which turns into rice fields far away. */
@@ -72,7 +101,7 @@ function ground(random: Random) {
   const shape = new PlaneGeometry(260, 260, 90, 90).rotateX(-Math.PI / 2);
   const position = shape.getAttribute("position");
   const colors = new Float32Array(position.count * 3);
-  const [lawn, field, dry] = [new Color("#8ba95a"), new Color("#b3c26d"), new Color("#a3ad63")];
+  const [lawn, field, dry] = [new Color("#8fbb58"), new Color("#a9c766"), new Color("#a6b45e")];
   const color = new Color();
   for (let point = 0; point < position.count; point++) {
     const away = Math.hypot(position.getX(point), position.getZ(point));
@@ -101,6 +130,8 @@ function pathEdge() {
 /** The path, between white stones. */
 function path(random: Random, edge: Shape) {
   const earth = new ShapeGeometry(edge, 14).rotateX(-Math.PI / 2).translate(0, 0.015, 0);
+  const map = earthTexture();
+  map.repeat.set(0.62, 0.62);
   const corners = edge.getSpacedPoints(170);
   const stones = corners.slice(1).flatMap(({ x, y }, number) => {
     const before = corners[number];
@@ -110,7 +141,10 @@ function path(random: Random, edge: Shape) {
       .rotateY(Math.atan2(y - before.y, x - before.x) + random(-0.12, 0.12))
       .translate(x, 0, -y);
   });
-  return join([paint(earth, "#c4946d"), ...stones]);
+  return [
+    new Mesh(earth, new MeshLambertMaterial({ map, color: "#e9b184" })),
+    new Mesh(join(stones), new MeshLambertMaterial({ vertexColors: true })),
+  ];
 }
 
 /** A place far away from the house, at an angle to the left (below 0) or to the right. */
@@ -121,6 +155,7 @@ const farPlace = (angle: number, away: number) =>
 function hills(random: Random, away: number, height: number, color: string) {
   const strip = new PlaneGeometry(3.8, 1, 90, 1).translate(0, 0.5, 0);
   const position = strip.getAttribute("position");
+  const normal = strip.getAttribute("normal");
   const starts = [random(0, 6), random(0, 6), random(0, 6)];
   for (let point = 0; point < position.count; point++) {
     const angle = position.getX(point);
@@ -131,12 +166,13 @@ function hills(random: Random, away: number, height: number, color: string) {
       0.06 * Math.sin(angle * 17 + starts[2]);
     const [x, z] = farPlace(angle, away);
     position.setXYZ(point, x, position.getY(point) * height * Math.max(wave, 0.1), z);
+    // All parts of a hill get the same light. Otherwise one would see the strips that it's made of.
+    normal.setXYZ(point, 0, 0.7, 0.7);
   }
-  strip.computeVertexNormals();
   return paint(strip, color);
 }
 
-function tree(random: Random, x: number, z: number, size: number, green: Greens) {
+function tree(random: Random, x: number, z: number, size: number, green: Greens, detail: number) {
   const balls: Ball[] = [
     [x, size * 1.25, z, size * 0.62],
     [x - size * 0.62, size * 0.98, z + 0.3, size * 0.45],
@@ -146,18 +182,25 @@ function tree(random: Random, x: number, z: number, size: number, green: Greens)
     [x + size * 0.34, size * 0.62, z + 0.4, size * 0.42],
   ];
   return [
-    leaves(random, { balls, density: 24, size: 0.17, ...green }),
+    leaves(random, { balls, density: 24, size: 0.17, detail, ...green }),
     rod([x, 0, z], [x, size, z], size * 0.09, "#6b5743"),
   ];
 }
 
-function bush(random: Random, x: number, z: number, size: number, flowers?: Leaves["flowers"]) {
+function bush(
+  random: Random,
+  x: number,
+  z: number,
+  size: number,
+  detail: number,
+  flowers?: Leaves["flowers"],
+) {
   const balls: Ball[] = [
     [x, size * 0.5, z, size * 0.6],
     [x + size * 0.6, size * 0.36, z + 0.1, size * 0.43],
     [x - size * 0.55, size * 0.34, z, size * 0.4],
   ];
-  return leaves(random, { balls, density: 220, size: 0.07, ...greens[1], flowers });
+  return leaves(random, { balls, density: 220, size: 0.07, detail, ...greens[1], flowers });
 }
 
 /** Many copies of one shape, each in its own place. */
@@ -175,20 +218,35 @@ function placeAt(x: number, z: number, turn: number, size: number): Matrix4 {
   );
 }
 
-/** Everything around the house. It has many leaves, so it is made in small steps. */
-export async function createGarden() {
+/**
+ * Everything around the house. It has many leaves, so it is made in small steps. A large picture gets
+ * more and finer leaves than the small one on a phone.
+ */
+export async function createGarden(isLarge: boolean) {
   const random = repeatableRandom(21);
+  const detail = isLarge
+    ? { trees: 3.4, bushes: 1.8, fronds: 40, tufts: 6500 }
+    : { trees: 2, bushes: 1, fronds: 28, tufts: 3000 };
   const pink = { color: "#c44a8c", share: 0.5 };
 
   const plants: BufferGeometry[] = palms.flatMap(palmTrunk);
   for (const plant of [
-    () => tree(random, -7.8, -7.5, 3.0, greens[0]),
-    () => tree(random, -1.2, -9.5, 3.5, greens[1]),
-    () => tree(random, 2.9, -8.6, 2.7, greens[2]),
-    () => tree(random, 8.4, -9.5, 3.3, greens[1]),
-    () => [bush(random, -6.3, 1.2, 0.95), bush(random, -7.3, 0.1, 1.15)],
-    () => [bush(random, -4.3, 4.0, 0.6, pink), bush(random, 4.0, 4.3, 0.55)],
-    () => [bush(random, 5.6, 0.7, 0.75, pink), bush(random, 6.9, -0.4, 0.9)],
+    () => tree(random, -7.8, -7.5, 3.0, greens[0], detail.trees),
+    () => tree(random, -1.2, -9.5, 3.5, greens[1], detail.trees),
+    () => tree(random, 2.9, -8.6, 2.7, greens[2], detail.trees),
+    () => tree(random, 8.4, -9.5, 3.3, greens[1], detail.trees),
+    () => [
+      bush(random, -6.3, 1.2, 0.95, detail.bushes),
+      bush(random, -7.3, 0.1, 1.15, detail.bushes),
+    ],
+    () => [
+      bush(random, -4.3, 4.0, 0.6, detail.bushes, pink),
+      bush(random, 4.0, 4.3, 0.55, detail.bushes),
+    ],
+    () => [
+      bush(random, 5.6, 0.7, 0.75, detail.bushes, pink),
+      bush(random, 6.9, -0.4, 0.9, detail.bushes),
+    ],
   ]) {
     plants.push(...plant());
     await breathe();
@@ -204,9 +262,15 @@ export async function createGarden() {
   });
   const far = new Mesh(
     join([
-      leaves(random, { balls: farTrees, density: 1.7, size: 0.62, ...greens[0] }),
-      hills(random, 85, 9, "#6d9079"),
-      hills(random, 125, 17, "#7c9da0"),
+      leaves(random, {
+        balls: farTrees,
+        density: 1.7,
+        size: 0.62,
+        ...greens[0],
+        detail: detail.trees,
+      }),
+      hills(random, 85, 9, "#5f8f68"),
+      hills(random, 125, 17, "#6f9c9e"),
     ]),
     leafMaterial(),
   );
@@ -220,12 +284,12 @@ export async function createGarden() {
     }),
   );
   const edge = pathEdge();
-  const tufts = copies(grassTuft(), grassPlaces(random, edge));
+  const tufts = copies(grassTuft(), grassPlaces(random, edge, detail.tufts));
   tufts.receiveShadow = true;
   await breathe();
 
   const crowns = palms.map(({ foot: [x, y, z], height, lean }) => {
-    const crown = new Mesh(palmCrown(random), leafMaterial());
+    const crown = new Mesh(palmCrown(random, 22, detail.fronds), leafMaterial());
     crown.position.set(x + lean, y + height, z);
     crown.castShadow = true;
     return crown;
@@ -233,11 +297,11 @@ export async function createGarden() {
   await breathe();
 
   const lawn = ground(random);
-  const way = new Mesh(path(random, edge), new MeshLambertMaterial({ vertexColors: true }));
-  lawn.receiveShadow = way.receiveShadow = true;
+  const way = path(random, edge);
+  for (const mesh of [lawn, ...way]) mesh.receiveShadow = true;
 
   const group = new Group();
-  group.add(lawn, way, near, tufts, far, farPalms, ...crowns);
+  group.add(lawn, ...way, near, tufts, far, farPalms, ...crowns);
   return {
     group,
     /** Lets the palms move in a light wind. */
@@ -251,7 +315,7 @@ export async function createGarden() {
 }
 
 /** Grass grows everywhere near the house, but not on the path. */
-function grassPlaces(random: Random, edge: Shape): Matrix4[] {
+function grassPlaces(random: Random, edge: Shape, count: number): Matrix4[] {
   const corners = edge.getPoints(12);
   const isOnPath = (x: number, z: number) =>
     corners.reduce((inside, { x: endX, y: endY }, number) => {
@@ -262,7 +326,7 @@ function grassPlaces(random: Random, edge: Shape): Matrix4[] {
     }, false);
 
   const places: Matrix4[] = [];
-  for (let number = 0; number < 1700; number++) {
+  for (let number = 0; number < count; number++) {
     const [angle, away] = [random(0, Math.PI * 2), 3.5 + 9 * Math.sqrt(random())];
     const [x, z] = [Math.cos(angle) * away * 1.25, Math.sin(angle) * away + 1.5];
     if (!isOnPath(x, z)) places.push(placeAt(x, z, random(0, 6), random(0.5, 1.15)));

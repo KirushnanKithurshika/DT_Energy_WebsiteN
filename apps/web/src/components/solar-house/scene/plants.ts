@@ -44,6 +44,8 @@ export interface Leaves extends Greens {
   /** Leaves for each square metre. */
   density: number;
   size: number;
+  /** Makes this many times more leaves, and each of them smaller. */
+  detail?: number;
   /** Some of the leaves can be flowers. */
   flowers?: { color: string; share: number };
 }
@@ -64,7 +66,7 @@ const core = new IcosahedronGeometry(0.9, 2);
 /** A tree crown or a bush: balls that are covered with small leaves. */
 export function leaves(
   random: Random,
-  { balls, density, size, dark, light, flowers }: Leaves,
+  { balls, density, size, detail = 1, dark, light, flowers }: Leaves,
 ): BufferGeometry {
   const shape = pointShape();
   const [shade, lit] = [new Color(dark), new Color(light)];
@@ -87,7 +89,7 @@ export function leaves(
         ? { middle: middles[other], reach: (ball[3] * 0.88) ** 2 }
         : [],
     );
-    const count = Math.round(density * 4 * Math.PI * radius * radius);
+    const count = Math.round(density * detail * 4 * Math.PI * radius * radius);
     for (let leaf = 0; leaf < count; leaf++) {
       const height = random(-0.7, 1);
       const angle = random(0, Math.PI * 2);
@@ -103,7 +105,7 @@ export function leaves(
 
       side.set(random(-1, 1), random(-1, 1), random(-1, 1)).cross(out).normalize();
       along.copy(side).cross(out).addScaledVector(out, random(-0.8, 0.8)).normalize();
-      const long = size * random(0.7, 1.3);
+      const long = (size / Math.sqrt(detail)) * random(0.7, 1.3);
       const up = (place.y - lowest) / (highest - lowest);
       color.copy(shade).lerp(lit, limit(0.15 * (height + 1) + 0.6 * up + random(-0.14, 0.22)));
       if (flowers && random() < flowers.share) {

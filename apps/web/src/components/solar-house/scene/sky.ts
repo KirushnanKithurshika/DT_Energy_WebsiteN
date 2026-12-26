@@ -51,7 +51,7 @@ const fragmentShader = /* glsl */ `
     // Mixed and not added, because added light would turn the blue sky purple.
     float away = length(vRay - sun);
     float disc = smoothstep(0.034, 0.03, away);
-    float glow = 0.6 * exp(-away * 13.0) + 0.24 * exp(-away * 4.6);
+    float glow = 0.5 * exp(-away * 15.0) + 0.14 * exp(-away * 5.0);
     color = mix(color, sunColor * 1.05, glow * sunLevel);
 
     if (stars > 0.0) {
@@ -73,11 +73,12 @@ const fragmentShader = /* glsl */ `
     // Clouds get smaller and closer together towards the horizon.
     float up = max(height, 0.0) + 0.09;
     vec2 place = vec2((vRay.x + turn) / up, 1.0 / up) * 0.05;
-    float cloud = texture2D(noise, place + vec2(drift, 0.0)).r * 0.65
-      + texture2D(noise, place * 2.3 + vec2(drift * 1.7, 0.4)).r * 0.35;
-    cloud = smoothstep(0.52, 0.8, cloud) * smoothstep(0.02, 0.16, height);
+    float cloud = texture2D(noise, place + vec2(drift, 0.0)).r * 0.6
+      + texture2D(noise, place * 2.3 + vec2(drift * 1.7, 0.4)).r * 0.27
+      + texture2D(noise, place * 6.1 + vec2(drift * 2.4, 0.7)).r * 0.13;
+    cloud = smoothstep(0.55, 0.74, cloud) * smoothstep(0.02, 0.16, height);
     vec3 lit = mix(horizon, sunColor * 1.1, (0.4 + 0.6 * glow) * sunLevel);
-    color = mix(color, lit, cloud * mix(0.12, 0.6, sunLevel));
+    color = mix(color, lit, cloud * mix(0.12, 0.72, sunLevel));
 
     color = mix(color, sunColor * 1.6 + 0.35, disc * sunLevel * (1.0 - cloud * 0.6));
     gl_FragColor = vec4(color, 1.0);

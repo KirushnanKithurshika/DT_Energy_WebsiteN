@@ -13,13 +13,14 @@
   color: #fff;
 }
 
-/* A plain dark shade keeps the white text readable at every time of the day. */
+/* A soft dark shade, only behind the white text, so that the rest of the scene stays clear. */
 .hero::before {
   content: "";
   position: absolute;
   z-index: 2;
   inset: 0;
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.48) 34%, transparent 62%);
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.37) 12% 38%, transparent 58%);
+  mask: linear-gradient(transparent 6%, #000 30% 76%, transparent);
   pointer-events: none;
 }
 
@@ -41,8 +42,10 @@
 .content p {
   max-width: 28em;
   margin-top: 22px;
-  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3rem);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.26rem);
   line-height: 1.5;
+  text-shadow: 0 0 0.6em rgb(0 0 0 / 0.45);
+  hyphens: manual;
 }
 
 /* Tamil and Sinhala words are longer. */
@@ -95,7 +98,7 @@
     position: absolute;
     z-index: -1;
     inset: -90px -100vw 0;
-    background: linear-gradient(transparent, rgb(0 0 0 / 0.52) 110px);
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.46) 110px);
     pointer-events: none;
   }
 
@@ -103,8 +106,10 @@
     font-size: clamp(1.85rem, 1rem + 4.2vw, 3.6rem);
   }
 
+  /* Straight only on the left, because three short lines would get wide gaps between the words. */
   .content p {
     margin-top: 12px;
+    text-align: start;
   }
 
   /* The free space at the end is for the WhatsApp button. */

@@ -11,8 +11,8 @@ const hoursPerSecond = { day: 0.65, night: 1.1 };
 const mouseTurn = 0.34;
 const fingerTurn = 0.48;
 
-/** More screen pixels than this are a lot of work, but nobody sees them. */
-const mostPixels = 3_200_000;
+/** More screen pixels than this are too much work. A computer can do more than a phone. */
+const mostPixels = { computer: 6_500_000, phone: 2_600_000 };
 
 interface Stage {
   canvas: HTMLCanvasElement;
@@ -34,7 +34,10 @@ interface Stage {
 /** Runs the 3D house: the day that passes, the turning, and how sharp the picture is. */
 export async function play(stage: Stage) {
   const { canvas, square, isPaused, signal } = stage;
-  const scene = await createScene(stage.context, stage.solarAt);
+  const device = window.matchMedia("(min-width: 961px) and (pointer: fine)").matches
+    ? "computer"
+    : "phone";
+  const scene = await createScene(stage.context, stage.solarAt, device === "computer");
   if (!signal.aborted) await scene.prepare();
   if (signal.aborted) {
     scene.dispose();
@@ -55,7 +58,7 @@ export async function play(stage: Stage) {
       width,
       height,
       square: { size: house.width, left: house.left - left, top: house.top - top },
-      ratio: Math.min(sharpness, Math.sqrt(mostPixels / (width * height))),
+      ratio: Math.min(sharpness, Math.sqrt(mostPixels[device] / (width * height))),
     });
     isOutdated = true;
   }

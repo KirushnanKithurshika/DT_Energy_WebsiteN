@@ -47,6 +47,8 @@ interface Moment {
 export async function createScene(
   context: WebGL2RenderingContext,
   solarAt: (hour: number) => SolarMoment,
+  /** For a computer: finer leaves and sharper shadows than on a phone. */
+  isLarge: boolean,
 ) {
   const canvas = context.canvas as HTMLCanvasElement;
   const renderer = new WebGLRenderer({ canvas, context });
@@ -55,14 +57,14 @@ export async function createScene(
   renderer.shadowMap.autoUpdate = false;
 
   const scene = new Scene();
-  const fog = new Fog("#fff", 18, 125);
+  const fog = new Fog("#fff", 34, 230);
   scene.fog = fog;
   const camera = new PerspectiveCamera(40, 1, 1, 260);
 
   await breathe();
   const sky = createSky();
   await breathe();
-  const garden = await createGarden();
+  const garden = await createGarden(isLarge);
   await breathe();
   const house = createHouse();
   await breathe();
@@ -72,7 +74,7 @@ export async function createScene(
 
   const sun = new DirectionalLight();
   sun.castShadow = true;
-  sun.shadow.radius = 2.2;
+  sun.shadow.radius = 1.6;
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.035;
   Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 10, bottom: -9, near: 1, far: 60 });
@@ -83,7 +85,7 @@ export async function createScene(
   scene.add(sun, sun.target, skyLight);
 
   const white = new Color("#fff");
-  const earth = new Color("#a89c7c");
+  const earth = new Color("#c9bda0");
   let drawn = 0;
 
   return {
@@ -95,7 +97,7 @@ export async function createScene(
     resize({ width, height, square, ratio }: View) {
       renderer.setPixelRatio(ratio);
       renderer.setSize(width, height, false);
-      const shadows = width * ratio > 1200 ? 2048 : 1024;
+      const shadows = isLarge ? 4096 : 2048;
       if (sun.shadow.mapSize.x !== shadows) {
         sun.shadow.mapSize.set(shadows, shadows);
         sun.shadow.map?.dispose();
@@ -124,7 +126,7 @@ export async function createScene(
         .lerp(white, 0.55 - night)
         .lerp(light.horizon, 0.35);
       skyLight.groundColor.copy(earth).lerp(light.horizon, 0.2 + night);
-      skyLight.intensity = light.shade;
+      skyLight.intensity = light.shade * 1.1 + 0.4;
       fog.color.copy(light.horizon);
       lamp.intensity = light.lamps * 14;
 

@@ -44,18 +44,19 @@ const fragmentShader = /* glsl */ `
     vec3 looking = normalize(vLooking);
     float facing = dot(normalize(vNormal), normalize(looking - way * dot(looking, way)));
     float away = sqrt(1.0 - min(facing * facing, 1.0));
-    float core = smoothstep(0.27, 0.15, away);
-    float glow = pow(1.0 - away, 2.2);
+    float soft = fwidth(away);
+    float core = smoothstep(0.24 + soft, 0.24 - soft, away);
+    float glow = pow(1.0 - away, 3.0);
 
     // Bright drops of power run along the line, each with a tail.
     float along = backwards ? 1.0 - vAlong : vAlong;
     float drop = fract(along * reach * 0.45 - seconds * 0.8);
     drop = pow(drop, 5.0) * smoothstep(1.0, 0.94, drop);
 
-    float light = core * (0.72 + drop * 1.2) + glow * (0.26 + drop * 0.7);
+    float light = core * (0.72 + drop * 1.2) + glow * (0.16 + drop * 0.6);
     gl_FragColor = vec4(
       (color * light + core * drop * 0.7) * level,
-      clamp(core * 0.95 + glow * 0.42, 0.0, 1.0) * level
+      clamp(core * 0.95 + glow * 0.3, 0.0, 1.0) * level
     );
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

@@ -146,10 +146,15 @@ moving picture turns out to be too slow.
 The still pictures show the scene at `startHour`, so that nobody sees the change to the moving picture. Make them again
 after a change to the scene, with `resize` and `draw` in `scene/scene.ts`:
 
-| Picture in `public/images` | Width and height | Square: size, left, top |
-| -------------------------- | ---------------- | ----------------------- |
-| `solar-house.webp`         | 2652 × 1006      | 680, 1292, 204          |
-| `solar-house-mobile.webp`  | 1008 × 1610      | 700, 154, 210           |
+| Picture in `public/images` | Width and height | Square: size, left, top | `isLarge` |
+| -------------------------- | ---------------- | ----------------------- | --------- |
+| `solar-house.webp`         | 2652 × 1006      | 680, 1292, 204          | yes       |
+| `solar-house-mobile.webp`  | 1008 × 1610      | 700, 154, 210           | no        |
+
+The two with `-sharp` in their names are the same pictures, 1.5 times as large, for sharp screens.
+
+A computer draws finer leaves and more pixels than a phone (`isLarge` and `mostPixels`). When a device can't keep up,
+`play.ts` makes the picture less sharp.
 
 ## Languages
 
