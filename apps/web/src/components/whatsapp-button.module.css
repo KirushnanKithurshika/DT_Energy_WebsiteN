@@ -1,0 +1,35 @@
+.button {
+  position: fixed;
+  z-index: 9;
+  right: clamp(14px, 2vw, 28px);
+  bottom: clamp(14px, 2vw, 28px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 22px 0 16px;
+  border-radius: 999px;
+  background: #12793f;
+  box-shadow: 0 6px 24px rgb(31 10 38 / 0.3);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.button:hover {
+  background: #0d6032;
+}
+
+/* On narrower screens the label would cover the page. */
+@media (max-width: 1600px) {
+  .button {
+    justify-content: center;
+    width: 56px;
+    padding: 0;
+  }
+
+  .label {
+    display: none;
+  }
+}

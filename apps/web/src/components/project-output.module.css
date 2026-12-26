@@ -1,0 +1,11 @@
+.output {
+  margin-top: 6px;
+  color: var(--ink-soft);
+}
+
+.output strong {
+  color: var(--purple);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}

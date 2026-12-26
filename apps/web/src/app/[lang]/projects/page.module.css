@@ -1,0 +1,38 @@
+.list {
+  display: grid;
+  gap: clamp(64px, 8vw, 112px);
+  padding-block: clamp(56px, 7vw, 96px) var(--section-space);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 32px;
+  margin-bottom: 24px;
+}
+
+.heading h2 {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+}
+
+.comment {
+  max-width: 44em;
+  margin: 28px 0 0;
+  padding: 28px 32px;
+  border-radius: var(--leaf);
+  background: var(--lavender);
+}
+
+.comment blockquote {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.comment figcaption {
+  margin-top: 12px;
+  color: var(--purple);
+  font-weight: 650;
+}

@@ -1,0 +1,4 @@
+/* The panel brings space below it, and the projects section brings the same space above it. */
+.calculator {
+  margin-block: var(--section-space) calc(-1 * var(--section-space));
+}

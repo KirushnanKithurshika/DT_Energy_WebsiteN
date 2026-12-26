@@ -1,0 +1,23 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 20px;
+  padding-block: 220px 120px;
+}
+
+.section h1 {
+  color: var(--purple);
+  font-size: clamp(2.2rem, 1.4rem + 3vw, 3.4rem);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.links a {
+  text-align: center;
+  white-space: normal;
+}

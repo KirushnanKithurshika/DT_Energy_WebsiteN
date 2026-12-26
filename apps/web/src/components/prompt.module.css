@@ -1,0 +1,52 @@
+.section {
+  padding: 0 clamp(12px, 2vw, 28px) var(--section-space);
+}
+
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 64px;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: clamp(36px, 5vw, 64px) clamp(24px, 5vw, 72px);
+  border-radius: 8px clamp(48px, 8vw, 110px) 8px clamp(48px, 8vw, 110px);
+  background:
+    linear-gradient(90deg, rgb(8 65 105 / 0.9), rgb(8 65 105 / 0.55)),
+    url("/images/quote-sky.webp") center bottom / cover;
+  color: #fff;
+}
+
+.panel h2 {
+  color: #fff;
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem);
+}
+
+.panel p {
+  max-width: 34em;
+  margin-top: 12px;
+}
+
+.actions {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.button {
+  min-height: 54px;
+  padding-inline: 36px;
+  background: var(--yellow);
+  color: var(--purple-dark);
+}
+
+.phone {
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .actions {
+    justify-items: start;
+  }
+}

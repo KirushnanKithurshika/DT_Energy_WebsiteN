@@ -1,0 +1,65 @@
+.menu {
+  position: relative;
+  flex: none;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lavender-strong);
+  color: var(--purple);
+  cursor: pointer;
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 20px);
+  right: 0;
+  display: none;
+  min-width: 176px;
+  padding: 8px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgb(31 10 38 / 0.24);
+}
+
+.list[data-open="true"] {
+  display: grid;
+}
+
+.list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 14px;
+  border-radius: 12px;
+  color: var(--ink);
+  /* The visitor's own font, so a page doesn't download two more for two words. */
+  font-family: system-ui, sans-serif;
+  font-weight: 500;
+  line-height: 46px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.list a:hover {
+  background: var(--lavender-strong);
+}
+
+.list a[aria-current="true"] {
+  color: var(--purple);
+  font-weight: 650;
+}
+
+@media (max-width: 520px) {
+  .button {
+    width: 40px;
+    height: 40px;
+  }
+}

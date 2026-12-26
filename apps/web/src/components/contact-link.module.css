@@ -1,0 +1,43 @@
+.link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--purple);
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.text strong {
+  display: block;
+  font-weight: 650;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--lavender-strong);
+  color: var(--purple);
+}
+
+/* The narrowest phones, where the email address needs all the room. */
+@media (max-width: 360px) {
+  .link {
+    gap: 10px;
+  }
+
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+}

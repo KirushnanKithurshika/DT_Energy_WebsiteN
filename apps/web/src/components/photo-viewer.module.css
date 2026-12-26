@@ -1,0 +1,129 @@
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: repeat(2, clamp(150px, 17vw, 230px));
+  gap: clamp(10px, 1.2vw, 16px);
+}
+
+.grid li:first-child {
+  grid-row: span 2;
+}
+
+.grid li:last-child {
+  grid-column: span 2;
+}
+
+.grid button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--leaf-small);
+  background: var(--lavender-strong);
+  cursor: zoom-in;
+}
+
+.grid li:first-child button {
+  border-radius: var(--leaf);
+}
+
+/* Some photos carry the company logo at the top, so the crop keeps the top edge. */
+.grid img {
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.4s;
+}
+
+.grid li:last-child img {
+  object-position: center 40%;
+}
+
+.grid button:hover img {
+  transform: scale(1.04);
+}
+
+.dialog {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+}
+
+.dialog::backdrop {
+  background: rgb(18 10 22 / 0.94);
+}
+
+.dialog figure {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  width: fit-content;
+  height: 100%;
+  margin: 0 auto;
+  padding: 72px 16px 24px;
+}
+
+.dialog img {
+  width: auto;
+  max-width: min(1100px, 100%);
+  height: auto;
+  max-height: calc(100dvh - 180px);
+  border-radius: 6px;
+}
+
+.dialog figcaption {
+  max-width: 40em;
+  text-align: center;
+}
+
+.dialog > button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--purple);
+  cursor: pointer;
+}
+
+.close {
+  top: 14px;
+  right: 14px;
+}
+
+.previous,
+.next {
+  top: calc(50% - 24px);
+}
+
+.previous {
+  left: 14px;
+}
+
+.next {
+  right: 14px;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 62vw 40vw 40vw;
+  }
+
+  .grid li:first-child {
+    grid-row: auto;
+    grid-column: span 2;
+  }
+}
