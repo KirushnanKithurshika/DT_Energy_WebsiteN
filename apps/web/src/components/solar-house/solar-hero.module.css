@@ -48,6 +48,14 @@
   hyphens: manual;
 }
 
+/* Here three lines are needed, and straight on both sides they would get wide gaps between the words. */
+@media (max-width: 1365px) {
+  .content p {
+    text-align: start;
+    text-wrap: balance;
+  }
+}
+
 /* Tamil and Sinhala words are longer. */
 :global(:root:is(:lang(ta), :lang(si))) .content h1 {
   font-size: clamp(1.9rem, 1rem + 2.1vw, 2.85rem);
@@ -106,10 +114,8 @@
     font-size: clamp(1.85rem, 1rem + 4.2vw, 3.6rem);
   }
 
-  /* Straight only on the left, because three short lines would get wide gaps between the words. */
   .content p {
     margin-top: 12px;
-    text-align: start;
   }
 
   /* The free space at the end is for the WhatsApp button. */

@@ -184,6 +184,16 @@
   }
 }
 
+/* The long words of Tamil and Sinhala would leave wide gaps between the words of a narrow column. */
+@layer base {
+  @media (max-width: 1240px) {
+    :root:is(:lang(ta), :lang(si)) :is(p, dd, blockquote, li:not(:has(*))) {
+      text-align: start;
+      hyphens: manual;
+    }
+  }
+}
+
 /* Tamil and Sinhala letters are wider and have marks above and below the line. */
 :root:is(:lang(ta), :lang(si)) {
   body {
@@ -196,17 +206,6 @@
   h3 {
     letter-spacing: 0;
     line-height: 1.35;
-  }
-
-  /* Their long words would leave wide gaps between the words of a narrow column. */
-  @media (max-width: 1240px) {
-    p,
-    dd,
-    blockquote,
-    li:not(:has(*)) {
-      text-align: start;
-      hyphens: manual;
-    }
   }
 
   h1 {

@@ -10,7 +10,7 @@ export const en = {
     home: {
       title: "Rooftop solar in Sri Lanka",
       description:
-        "Rooftop solar systems, battery storage and AC installation for homes and businesses in Sri Lanka. Based in Trincomalee.",
+        "Rooftop solar systems, battery storage and AC installation for homes and businesses in Sri Lanka. Offices in Colombo and Trincomalee.",
     },
     products: {
       title: "Products",
@@ -49,7 +49,7 @@ export const en = {
     contact: {
       title: "Contact us",
       description:
-        "Call, message or visit DT Energy in Trincomalee, or send us the details for a solar quote.",
+        "Call, message or visit DT Energy in Colombo or Trincomalee, or send us the details for a solar quote.",
     },
     partners: {
       title: "Partners",
@@ -832,7 +832,10 @@ export const en = {
     phone: "Phone",
     whatsApp: "Message us",
     email: "Email",
-    address: "Address",
+    offices: {
+      head: "Head office",
+      trincomalee: "Trincomalee branch",
+    },
   },
 
   partnersPage: {

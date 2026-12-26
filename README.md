@@ -30,7 +30,7 @@ npm run dev          # http://localhost:3000
 | What                            | Where                                             |
 | ------------------------------- | ------------------------------------------------- |
 | All text                        | `packages/shared/src/messages/` (`en`, `ta`, `si`) |
-| Phone, WhatsApp, email, address | `packages/shared/src/company.ts`                  |
+| Phone, WhatsApp, email, offices | `packages/shared/src/company.ts`                  |
 | Projects and customer comments  | `packages/shared/src/projects.ts`                 |
 | Electricity rates               | `packages/shared/src/electricity.ts`, see below   |
 | Solar system sizes and prices   | `packages/shared/src/solar.ts`, see below         |

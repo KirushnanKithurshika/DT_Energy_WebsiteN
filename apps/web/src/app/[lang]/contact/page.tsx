@@ -10,8 +10,8 @@ import styles from "./page.module.css";
 
 export const generateMetadata = () => pageMetadata("contact");
 
-const address = `${company.address.street}, ${company.address.city}`;
-const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+const mapUrl = (address: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${address}, Sri Lanka`)}`;
 
 export default async function ContactPage() {
   const { pages, contactPage } = await getMessages();
@@ -20,7 +20,15 @@ export default async function ContactPage() {
     { icon: Phone, label: contactPage.phone, text: phone.label, href: phone.href },
     { icon: WhatsAppIcon, label: "WhatsApp", text: contactPage.whatsApp, href: whatsappUrl },
     { icon: Mail, label: contactPage.email, text: email.label, href: email.href },
-    { icon: MapPin, label: contactPage.address, text: address, href: mapUrl },
+    ...company.offices.map(({ id, street, city }) => {
+      const address = `${street}, ${city}`;
+      return {
+        icon: MapPin,
+        label: contactPage.offices[id],
+        text: address,
+        href: mapUrl(address),
+      };
+    }),
   ];
 
   return (

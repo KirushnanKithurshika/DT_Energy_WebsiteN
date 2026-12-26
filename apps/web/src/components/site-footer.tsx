@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { authorities, company, messages } from "@dt-energy/shared";
 import { getLanguage } from "@/lib/language";
 import { pathTo } from "@/lib/paths";
@@ -32,10 +32,6 @@ export async function SiteFooter() {
           <div>
             <h3>{footer.contactTitle}</h3>
             <address>
-              <span>
-                <MapPin size={20} aria-hidden="true" />
-                {company.address.street}, {company.address.city}
-              </span>
               <a href={company.phone.href}>
                 <Phone size={20} aria-hidden="true" />
                 {company.phone.label}
