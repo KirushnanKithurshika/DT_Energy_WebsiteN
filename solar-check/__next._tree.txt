@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/257oy84cv5nsn.css","style"]
+:HL["/_next/static/chunks/3_q4yi_m7z5j6.css","style"]
 :HC["/",""]
 :HL["/_next/static/chunks/43s3gdb2y57ha.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"solar-check","h":64,"c":"$Q3"}]]
 1:[["children",{"s":"(english)","h":48,"c":"$Q2"}]]
-0:{"b":"dPvB2FlnkRhlY5C3cmB1o","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"X6KCUnhK31AW1ld45RhAG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
