@@ -1,0 +1,146 @@
+/* The text and the house share this grid. */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  column-gap: clamp(16px, 3vw, 48px);
+  min-height: min(100svh, 860px);
+  padding: 96px max(var(--gutter), (100% - 1240px) / 2) 0;
+  overflow: hidden;
+  border-bottom-right-radius: clamp(72px, 14vw, 200px);
+  /* The colours of the picture, for the moment before it has loaded. */
+  background: linear-gradient(#4a90d0, #cfe3ec 45%, #86a350 46%, #63812b);
+  color: #fff;
+}
+
+/* A plain dark shade keeps the white text readable at every time of the day. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.48) 34%, transparent 62%);
+  pointer-events: none;
+}
+
+.content {
+  z-index: 3;
+  align-self: center;
+  padding-block: 24px 64px;
+}
+
+.content h1 {
+  font-size: clamp(2.4rem, 1.1rem + 3.2vw, 4.25rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  /* For long words that reach the bright sky beside the house. */
+  text-shadow: 0 0 0.5em rgb(0 0 0 / 0.5);
+}
+
+.content p {
+  max-width: 28em;
+  margin-top: 22px;
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3rem);
+  line-height: 1.5;
+}
+
+/* Tamil and Sinhala words are longer. */
+:global(:root:is(:lang(ta), :lang(si))) .content h1 {
+  font-size: clamp(1.9rem, 1rem + 2.1vw, 2.85rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.actions a {
+  min-height: 54px;
+  padding-inline: 32px;
+}
+
+.secondary {
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.75);
+}
+
+.secondary:hover {
+  background: rgb(255 255 255 / 0.24);
+  filter: none;
+}
+
+/* On phones and upright tablets the house stands above the text. */
+@media (max-width: 960px) and (max-aspect-ratio: 5/4) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(274px, 1fr) auto;
+    padding-top: 84px;
+  }
+
+  .hero::before {
+    content: none;
+  }
+
+  .content {
+    position: relative;
+    grid-row: 2;
+    padding-block: 0 28px;
+  }
+
+  .content::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -90px -100vw 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.52) 110px);
+    pointer-events: none;
+  }
+
+  .content h1 {
+    font-size: clamp(1.85rem, 1rem + 4.2vw, 3.6rem);
+  }
+
+  .content p {
+    margin-top: 12px;
+  }
+
+  /* The free space at the end is for the WhatsApp button. */
+  .actions {
+    gap: 10px;
+    margin-top: 20px;
+    padding-right: 62px;
+  }
+
+  .actions a {
+    min-height: 48px;
+    padding-inline: 17px;
+    font-size: 0.97rem;
+  }
+
+  :global(:root:is(:lang(ta), :lang(si))) .content h1 {
+    font-size: clamp(1.55rem, 0.8rem + 3.4vw, 3rem);
+  }
+
+  :global(:root:is(:lang(ta), :lang(si))) .content p {
+    font-size: 0.97rem;
+  }
+
+  :global(:root:is(:lang(ta), :lang(si))) .actions a {
+    font-size: 0.92rem;
+  }
+}
+
+/* Both buttons still fit beside each other on narrow phones. */
+@media (max-width: 380px) {
+  .actions {
+    gap: 8px;
+  }
+
+  .actions a {
+    padding-inline: 13px;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,14 @@
+import Image from "next/image";
+import styles from "./page-hero.module.css";
+
+export function PageHero({ title, text, image }: { title: string; text: string; image: string }) {
+  return (
+    <section className={styles.hero}>
+      <Image className={styles.photo} src={image} alt="" width={1300} height={870} priority />
+      <div className={`container ${styles.content}`}>
+        <h1>{title}</h1>
+        <p>{text}</p>
+      </div>
+    </section>
+  );
+}

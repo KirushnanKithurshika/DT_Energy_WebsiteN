@@ -1,0 +1,19 @@
+.logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  align-content: start;
+  gap: 14px;
+}
+
+.logos li {
+  position: relative;
+  height: 92px;
+  border: 1px solid var(--lavender-strong);
+  border-radius: var(--leaf-small);
+  background: #fff;
+}
+
+.logos img {
+  padding: 18px 16px;
+  object-fit: contain;
+}

@@ -1,0 +1,206 @@
+:root {
+  --font:
+    "Inter Variable", "Noto Sans Tamil Variable", "Noto Sans Sinhala Variable", system-ui,
+    sans-serif;
+  --gradient: linear-gradient(135deg, var(--purple-dark), var(--magenta));
+  /* Two opposite corners rounded, like the leaf in the logo. */
+  --leaf: 6px 48px 6px 48px;
+  --leaf-small: 4px 18px 4px 18px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --section-space: clamp(72px, 9vw, 128px);
+}
+
+/* Each language names only its own letters, so the browser doesn't download the others. */
+:root:lang(ta) {
+  --font: "Inter Variable", "Noto Sans Tamil Variable", system-ui, sans-serif;
+}
+
+:root:lang(si) {
+  --font: "Inter Variable", "Noto Sans Sinhala Variable", system-ui, sans-serif;
+}
+
+/* Layered, so component styles always win over these. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Keeps section headings clear of the fixed header. */
+    scroll-padding-top: 104px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  address {
+    margin: 0;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    color: var(--purple);
+    font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem);
+    font-weight: 700;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--purple-dark);
+  }
+
+  .container {
+    width: 100%;
+    max-width: calc(1240px + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 10px 28px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--gradient);
+    color: #fff;
+    font-weight: 650;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: filter 0.2s;
+  }
+
+  .button:hover {
+    filter: brightness(1.18);
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 20;
+    top: 8px;
+    left: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--purple);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* The narrowest phones, where one long word can be wider than the screen. */
+  @media (max-width: 360px) {
+    h1,
+    h2,
+    h3 {
+      overflow-wrap: anywhere;
+    }
+
+    .button {
+      text-align: center;
+      white-space: normal;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+    }
+  }
+}
+
+/* Tamil and Sinhala letters are wider and have marks above and below the line. */
+:root:is(:lang(ta), :lang(si)) {
+  body {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  h1 {
+    max-width: 15em;
+    font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.4rem);
+  }
+
+  .button {
+    font-size: 0.98rem;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: center;
+  }
+
+  header .button {
+    white-space: nowrap;
+  }
+}

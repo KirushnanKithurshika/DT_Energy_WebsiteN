@@ -1,0 +1,47 @@
+.section {
+  position: relative;
+  padding-block: var(--section-space);
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("/images/wave.webp") center / max(100%, 1100px) auto no-repeat;
+  opacity: 0.35;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 104px);
+}
+
+.text {
+  display: grid;
+  gap: 20px;
+}
+
+.text .lead {
+  color: var(--blue);
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 860px) {
+  .section::before {
+    background-position: center top 40px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .collage {
+    width: min(100%, 440px);
+    margin-inline: auto;
+  }
+}

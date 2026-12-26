@@ -1,0 +1,110 @@
+.footer {
+  background: url("/images/footer-wave.webp") left top / cover no-repeat;
+  color: #fff;
+}
+
+/* The wave runs down from the top left, so the first block sits left of it. */
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(56px, 6vw, 88px);
+  padding-block: clamp(110px, 13vw, 190px) 64px;
+}
+
+.partner {
+  max-width: 30rem;
+}
+
+.partner h2 {
+  color: #fff;
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem);
+}
+
+.partner p {
+  margin-top: 14px;
+}
+
+.partnerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 24px;
+  margin-top: 26px;
+}
+
+.partnerButton {
+  background: var(--yellow);
+  color: var(--purple-dark);
+}
+
+.partnerLink {
+  font-weight: 600;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr auto;
+  align-items: start;
+  gap: 40px;
+}
+
+.columns h3 {
+  margin-bottom: 16px;
+  font-size: 1.15rem;
+}
+
+.columns address {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.columns address > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.columns address a:hover {
+  text-decoration: underline;
+}
+
+.columns address svg {
+  flex: none;
+}
+
+.authorities {
+  display: flex;
+  gap: 16px;
+}
+
+.authorities img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.logo {
+  align-self: end;
+  width: 230px;
+}
+
+.legal {
+  padding: 18px var(--gutter);
+  background: var(--aubergine);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

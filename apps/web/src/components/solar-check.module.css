@@ -1,0 +1,112 @@
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 24px 20px;
+  padding-top: 12px;
+}
+
+.form > button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.picture {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+  padding: clamp(18px, 3vw, 24px);
+  border: 1.5px dashed #a998b1;
+  border-radius: var(--leaf-small);
+}
+
+.status {
+  color: var(--purple);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.status[data-status="readFailed"],
+.status[data-status="nothingFound"] {
+  color: #b3261e;
+}
+
+.status:empty {
+  display: none;
+}
+
+.datesHint,
+.excerpt {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* As close to the dates as the hint of a single field. */
+.datesHint {
+  grid-column: 1 / -1;
+  margin-top: -18px;
+}
+
+.excerpt {
+  margin: 4px 0 0;
+}
+
+.excerpt svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-top: 4px;
+  border: 1px solid var(--lavender-strong);
+  border-radius: 8px;
+}
+
+.verdict[data-verdict] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem);
+  line-height: 1.3;
+}
+
+.verdict svg {
+  flex: none;
+  color: #1d6b2a;
+}
+
+.verdict[data-verdict="low"] svg {
+  color: #b3261e;
+}
+
+.verdict[data-verdict="unsure"] svg,
+.verdict[data-verdict="impossible"] svg {
+  color: var(--purple);
+}
+
+.causes {
+  display: grid;
+  gap: 10px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.causes li::marker {
+  color: var(--purple);
+}
+
+@media (max-width: 380px) {
+  .form {
+    column-gap: 12px;
+  }
+
+  .form input[type="date"] {
+    padding-inline: 10px;
+  }
+}
+
+/* The dates need more than half of these screens. */
+@media (max-width: 350px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

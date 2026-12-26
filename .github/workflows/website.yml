@@ -1,0 +1,66 @@
+# Puts the website online at www.dtenergy.lk after every change to the main branch. It runs only in the public
+# repository whose gh-pages branch GitHub Pages shows. README.md explains what belongs there, under "Hosting".
+name: Website
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: website
+
+env:
+  # Explained in apps/web/.env.example. Without the first one the forms can't send, so nothing goes online.
+  NEXT_PUBLIC_API_URL: ""
+  NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN: ""
+
+jobs:
+  publish:
+    if: github.repository == 'KirushnanKithurshika/DT_Energy_WebsiteN'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check the settings
+        run: test -n "$NEXT_PUBLIC_API_URL" || { echo "::error::Fill in NEXT_PUBLIC_API_URL in this file."; exit 1; }
+
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: online
+
+      # A new commit on the branch, so that undoing it brings back the version before.
+      - name: Publish
+        working-directory: online
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git rm -r --quiet .
+          cp -R ../apps/web/out/. .
+          git add --all
+          if git diff --cached --quiet; then
+            echo "The website has not changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "Publish $GITHUB_SHA"
+          git push
+          # GitHub Pages doesn't notice changes that a workflow makes, so ask for the new version.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
