@@ -25,7 +25,7 @@ export const en = {
     projects: {
       title: "Projects",
       description:
-        "Photos and monthly output of solar systems that DT Energy has installed in and around Trincomalee.",
+        "Photos and details of solar systems that DT Energy has installed in and around Trincomalee.",
     },
     billCalculator: {
       title: "Electricity bill calculator",
@@ -427,7 +427,7 @@ export const en = {
 
   projectsPage: {
     title: "Our projects",
-    text: "Solar systems we have designed and installed, and what they generate every month.",
+    text: "Solar systems we have designed and installed, with photos of each one.",
     homeTitle: "Some of our finished solar projects",
     /** The card of a project on the front page. */
     card: {
@@ -435,6 +435,7 @@ export const en = {
       city: "City",
       units: "Units",
       perMonth: "{units} a month",
+      completed: "Completed",
       benefitsTitle: "Key benefits",
       benefits: [
         "Reliable energy supply",
@@ -446,7 +447,8 @@ export const en = {
     /** The space around the number belongs to the sentence, so the order can change. */
     name: "{size} kW in {city}",
     monthlyUnits: "{units} units a month",
-    photosOf: "Photos of the {city} project",
+    completed: "Completed in {month}",
+    photosOf: "Photos: {name}",
     enlarge: "Enlarge photo: {photo}",
     previous: "Previous photo",
     next: "Next photo",
@@ -456,8 +458,8 @@ export const en = {
   },
 
   projects: {
-    trincomalee: {
-      city: "Trincomalee",
+    "padavi-sripura": {
+      city: "Padavi Sripura",
       photos: [
         "Solar panels mounted along an orange metal roof",
         "Close view of the panels and their roof mounts",
@@ -483,6 +485,36 @@ export const en = {
         "Large Solis inverter wired to the panels",
       ],
     },
+    anpuvelipuram: {
+      city: "Anpuvelipuram, Trincomalee",
+      photos: [
+        "Solar panels on both slopes of a roof, with palm trees behind",
+        "Panels on both sides of the tiled ridge",
+        "Solis inverter with its breakers and switch on a blue wall",
+        "Rows of panels covering one side of the roof",
+      ],
+    },
+    kinniya: {
+      name: "Three systems in Kinniya",
+      system: "Three rooftop solar installations",
+      city: "Kinniya",
+      note: "We have since cleaned and serviced all three systems free of charge.",
+      photos: [
+        "Large array of solar panels with trees behind it",
+        "Panels next to coconut palms",
+        "Panels on a roof beside a street",
+        "Large Solis inverter on an outside wall",
+      ],
+    },
+    "raised-frame": {
+      name: "Solar panels on a raised frame",
+      system: "Raised rooftop solar panel installation",
+      photos: [
+        "Solar panels on a steel frame above a flat roof",
+        "The panels and their frame seen from below",
+        "Wall-mounted SolaX inverter with breakers on both sides",
+      ],
+    },
   },
 
   calculatorTabs: {
@@ -499,6 +531,7 @@ export const en = {
 
   dates: {
     day: "{day} {month} {year}",
+    month: "{month} {year}",
     months: [
       "January",
       "February",

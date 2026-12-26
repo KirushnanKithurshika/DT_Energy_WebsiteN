@@ -21,7 +21,7 @@ export function PhotoViewer({
   photos: readonly Photo[];
   label: string;
   text: Pick<Messages["projectsPage"], "enlarge" | "previous" | "next" | "close">;
-  /** Four equal squares, for a small card. */
+  /** Equal squares, for a small card. */
   squares?: boolean;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);

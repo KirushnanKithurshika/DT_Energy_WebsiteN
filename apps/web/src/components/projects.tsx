@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fill, messages, projects } from "@dt-energy/shared";
+import { describeProject, fill, messages, projects } from "@dt-energy/shared";
 import { getLanguage } from "@/lib/language";
 import { formatNumber } from "@/lib/numbers";
 import { pathTo } from "@/lib/paths";
@@ -10,34 +10,41 @@ import styles from "./projects.module.css";
 export async function Projects() {
   const language = await getLanguage();
   const text = messages[language];
-  const { homeTitle, allPhotos, name, photosOf, card } = text.projectsPage;
+  const { homeTitle, allPhotos, photosOf, card } = text.projectsPage;
   const { enlarge, previous, next, close } = text.projectsPage;
 
-  const cards = projects.map(({ id, capacityKw, monthlyUnits, photos }) => {
-    const { city, photos: photoTexts } = text.projects[id];
-    const units = `${formatNumber(monthlyUnits.min)}–${formatNumber(monthlyUnits.max)}`;
+  const cards = projects.map((project) => {
+    const { id, monthlyUnits } = project;
+    const { name, system, city, completed, photos } = describeProject(project, text);
+    const units =
+      monthlyUnits && `${formatNumber(monthlyUnits.min)}–${formatNumber(monthlyUnits.max)}`;
+    const facts = [
+      { label: card.city, value: city },
+      { label: card.units, value: units && fill(card.perMonth, { units }) },
+      { label: card.completed, value: completed },
+    ];
     return {
       id,
-      name: fill(name, { size: capacityKw, city }),
+      name,
       card: (
         <>
           <PhotoViewer
             squares
-            label={fill(photosOf, { city })}
-            photos={photos.map((file, index) => ({ file, alt: photoTexts[index] }))}
+            label={fill(photosOf, { name })}
+            photos={photos}
             text={{ enlarge, previous, next, close }}
           />
           <div className={styles.details}>
-            <h3>{fill(card.system, { size: capacityKw })}</h3>
+            <h3>{system}</h3>
             <dl>
-              <div>
-                <dt>{card.city}:</dt>
-                <dd>{city}</dd>
-              </div>
-              <div>
-                <dt>{card.units}:</dt>
-                <dd>{fill(card.perMonth, { units })}</dd>
-              </div>
+              {facts.map(
+                ({ label, value }) =>
+                  value && (
+                    <div key={label}>
+                      <dt>{label}:</dt> <dd>{value}</dd>
+                    </div>
+                  ),
+              )}
             </dl>
             <h4>{card.benefitsTitle}:</h4>
             <ul>

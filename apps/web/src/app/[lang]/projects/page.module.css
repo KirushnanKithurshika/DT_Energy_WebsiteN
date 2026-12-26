@@ -17,6 +17,15 @@
   font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
 }
 
+.heading p {
+  color: var(--ink-soft);
+  text-align: start;
+}
+
+.note {
+  margin-top: 20px;
+}
+
 .comment {
   max-width: 44em;
   margin: 28px 0 0;

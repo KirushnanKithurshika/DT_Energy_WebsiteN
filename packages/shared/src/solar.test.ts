@@ -52,6 +52,7 @@ describe("suggestSystem", () => {
 
 it("expects about the output that our own installations give", () => {
   for (const { capacityKw, monthlyUnits } of projects) {
+    if (!capacityKw || !monthlyUnits) continue;
     expect(unitsPerKw * capacityKw).toBeGreaterThanOrEqual(monthlyUnits.min);
     expect(unitsPerKw * capacityKw).toBeLessThanOrEqual(monthlyUnits.max);
   }

@@ -4,7 +4,7 @@ import { formatNumber } from "@/lib/numbers";
 import styles from "./project-output.module.css";
 
 /** What a system generates in a month, with the figure in large type. */
-export async function ProjectOutput({ units }: { units: Project["monthlyUnits"] }) {
+export async function ProjectOutput({ units }: { units: NonNullable<Project["monthlyUnits"]> }) {
   const { projectsPage } = await getMessages();
   const [before, after] = projectsPage.monthlyUnits.split("{units}");
   return (

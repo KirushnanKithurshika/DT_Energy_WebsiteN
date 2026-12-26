@@ -1,4 +1,4 @@
-import { fill, projects } from "@dt-energy/shared";
+import { describeProject, fill, projects } from "@dt-energy/shared";
 import { PageHero } from "@/components/page-hero";
 import { PhotoViewer } from "@/components/photo-viewer";
 import { ProjectOutput } from "@/components/project-output";
@@ -11,26 +11,31 @@ export const generateMetadata = () => pageMetadata("projects");
 
 export default async function ProjectsPage() {
   const text = await getMessages();
-  const { title, text: introduction, name, photosOf, promptTitle, promptText } = text.projectsPage;
+  const { title, text: introduction, photosOf, promptTitle, promptText } = text.projectsPage;
   const { enlarge, previous, next, close } = text.projectsPage;
 
   return (
     <>
       <PageHero title={title} text={introduction} image="/images/pages/projects.webp" />
       <div className={`container ${styles.list}`}>
-        {projects.map(({ id, capacityKw, monthlyUnits, photos, comment }) => {
-          const { city, photos: photoTexts } = text.projects[id];
+        {projects.map((project) => {
+          const { id, monthlyUnits, comment } = project;
+          const { name, completed, note, photos } = describeProject(project, text);
           return (
             <section key={id} id={id}>
               <div className={styles.heading}>
-                <h2>{fill(name, { size: capacityKw, city })}</h2>
-                <ProjectOutput units={monthlyUnits} />
+                <h2>{name}</h2>
+                <div>
+                  {monthlyUnits && <ProjectOutput units={monthlyUnits} />}
+                  {completed && <p>{fill(text.projectsPage.completed, { month: completed })}</p>}
+                </div>
               </div>
               <PhotoViewer
-                label={fill(photosOf, { city })}
-                photos={photos.map((file, index) => ({ file, alt: photoTexts[index] }))}
+                label={fill(photosOf, { name })}
+                photos={photos}
                 text={{ enlarge, previous, next, close }}
               />
+              {note && <p className={styles.note}>{note}</p>}
               {comment && (
                 <figure className={styles.comment}>
                   <blockquote>{comment.text}</blockquote>

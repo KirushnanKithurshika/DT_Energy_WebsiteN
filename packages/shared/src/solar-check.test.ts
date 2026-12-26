@@ -91,6 +91,7 @@ describe("checkSystem", () => {
 
   it("finds our own installations fine, even in a weak month", () => {
     for (const { capacityKw, monthlyUnits } of projects) {
+      if (!capacityKw || !monthlyUnits) continue;
       const month = { ...november, to: "2026-12-01", capacityKw, units: monthlyUnits.min };
       expect(checkSystem(month).verdict).toBe("fine");
     }

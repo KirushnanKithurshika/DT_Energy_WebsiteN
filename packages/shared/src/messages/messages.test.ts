@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fill, formatDate, messages } from ".";
+import { fill, formatDate, formatMonth, messages } from ".";
 
 /** Lists every text with the {braces} it contains: "header.call: phone". */
 function placeholders(value: unknown, path = ""): string[] {
@@ -30,4 +30,10 @@ it("writes dates the way each language does", () => {
   expect(formatDate("2026-05-01", messages.en.dates)).toBe("1 May 2026");
   expect(formatDate("2026-05-01", messages.ta.dates)).toBe("2026 மே 1");
   expect(formatDate("2026-05-01", messages.si.dates)).toBe("2026 මැයි 1");
+});
+
+it("writes months the way each language does", () => {
+  expect(formatMonth("2026-05", messages.en.dates)).toBe("May 2026");
+  expect(formatMonth("2026-05", messages.ta.dates)).toBe("2026 மே");
+  expect(formatMonth("2026-05", messages.si.dates)).toBe("2026 මැයි");
 });

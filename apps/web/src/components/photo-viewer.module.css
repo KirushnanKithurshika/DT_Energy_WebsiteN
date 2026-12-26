@@ -9,18 +9,27 @@
   grid-row: span 2;
 }
 
-.grid li:last-child {
+.grid li:last-child,
+/* When there are only three. */
+.grid li:nth-child(2):nth-last-child(2) {
   grid-column: span 2;
 }
 
 .squares {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 8px;
 }
 
 .squares li {
   aspect-ratio: 1;
+}
+
+/* When there are only three. */
+.squares li:first-child:nth-last-child(3) {
+  grid-column: span 2;
+  aspect-ratio: auto;
 }
 
 .grid button,
@@ -137,11 +146,18 @@
 @media (max-width: 760px) {
   .grid {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 62vw 40vw 40vw;
+    grid-template-rows: 62vw;
+    grid-auto-rows: 40vw;
   }
 
   .grid li:first-child {
     grid-row: auto;
     grid-column: span 2;
+  }
+
+  /* When there are only three. */
+  .grid li:nth-child(2):nth-last-child(2),
+  .grid li:nth-child(3):last-child {
+    grid-column: auto;
   }
 }

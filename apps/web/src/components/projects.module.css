@@ -8,13 +8,14 @@
 
 .numbers {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
+  gap: clamp(8px, 2vw, 16px);
   margin-top: 32px;
 }
 
 .numbers button {
-  min-width: 48px;
+  min-width: clamp(40px, 12vw, 48px);
   min-height: 44px;
   border: 0;
   border-radius: 4px;
@@ -70,11 +71,9 @@
   text-align: center;
 }
 
-.details dl div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 8px;
+.details dt,
+.details dd {
+  display: inline;
 }
 
 .details dt {
@@ -82,7 +81,6 @@
 }
 
 .details dd {
-  text-align: inherit;
   margin: 0;
   color: var(--ink-soft);
 }
