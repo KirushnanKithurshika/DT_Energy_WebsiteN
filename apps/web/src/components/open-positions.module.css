@@ -1,0 +1,112 @@
+.section h2 {
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem);
+  text-align: center;
+}
+
+.table {
+  width: min(100%, 1000px);
+  margin: 28px auto 0;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.table th,
+.table td {
+  padding: 14px 16px;
+}
+
+.table thead th {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table tbody tr {
+  border-block: 1px solid var(--lavender-strong);
+}
+
+.show {
+  min-height: 44px;
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 6px;
+  background: #ff9a1f;
+  color: var(--aubergine);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.show:hover {
+  background: #ffae4a;
+}
+
+.requirements {
+  max-width: 1000px;
+  margin: 32px auto 0;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgb(31 10 38 / 0.14);
+}
+
+.requirements h3 {
+  color: var(--ink);
+  font-size: 1.35rem;
+}
+
+.requirements dl {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 0;
+}
+
+.requirements dt {
+  font-weight: 650;
+}
+
+.requirements dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* On a phone, each job is a small block of its own. */
+@media (max-width: 640px) {
+  .section h2 {
+    font-size: clamp(1.4rem, 7.4vw, 1.7rem);
+  }
+
+  .table thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .table tbody,
+  .table tr,
+  .table tbody th,
+  .table td {
+    display: block;
+  }
+
+  .table tbody tr {
+    padding-block: 16px;
+  }
+
+  .table tbody th,
+  .table td {
+    padding: 4px 0;
+  }
+
+  .table tbody th {
+    font-size: 1.2rem;
+  }
+
+  .show {
+    margin-top: 12px;
+  }
+}

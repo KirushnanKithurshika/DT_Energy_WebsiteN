@@ -19,8 +19,9 @@ export async function Services() {
               <li key={id}>
                 <Link className={styles.card} href={`${pathTo("services", language)}#${id}`}>
                   <Image src={`/images/services/${image}`} alt={imageAlt} fill />
-                  <div className={styles.text}>
-                    <h3>{title}</h3>
+                  <h3>{title}</h3>
+                  <div className={styles.more}>
+                    <span aria-hidden="true">{title} →</span>
                     <p>{description}</p>
                   </div>
                 </Link>

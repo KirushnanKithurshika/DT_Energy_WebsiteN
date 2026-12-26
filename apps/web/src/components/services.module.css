@@ -1,97 +1,109 @@
 .section {
   padding-block: var(--section-space);
-  background: var(--lavender);
 }
 
-/* Three cards, then two wider ones. */
+.section h2 {
+  text-align: center;
+}
+
+/* Two beside each other. The last one stands in the middle. */
 .grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
+  --gap: clamp(20px, 4.2vw, 60px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
   margin-top: 44px;
 }
 
 .grid li {
-  grid-column: span 2;
-}
-
-.grid li:nth-child(n + 4) {
-  grid-column: span 3;
+  width: calc((100% - var(--gap)) / 2);
 }
 
 .card {
   position: relative;
-  display: grid;
-  align-items: end;
-  height: 100%;
-  min-height: 400px;
+  display: block;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: var(--leaf);
+  border-radius: 8px;
   background: var(--purple-dark);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.2);
   color: #fff;
+  text-align: center;
   text-decoration: none;
 }
 
 .card img {
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.3s ease;
 }
 
-.card:hover img {
-  transform: scale(1.04);
+.card h3 {
+  position: absolute;
+  inset: auto 0 clamp(16px, 2.6vw, 36px);
+  padding: 10px 14px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 1.15rem;
+  letter-spacing: normal;
+  line-height: 1.35;
+  transition: opacity 0.3s ease;
 }
 
-.card::after {
-  content: "";
+/* Covers the photo while the mouse or the keyboard is on the card. */
+.more {
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 28%, rgb(58 8 56 / 0.84) 66%, rgb(58 8 56 / 0.95));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  background: rgb(0 0 0 / 0.6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.text {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 8px;
-  padding: 28px 30px 30px;
+.more span {
+  padding: 10px 20px;
+  border-radius: 5px;
+  background: var(--purple);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
-.text h3 {
-  font-size: 1.45rem;
-}
-
-.text p {
-  max-width: 30em;
+.more p {
+  max-width: 26em;
   font-size: 1rem;
   line-height: 1.5;
 }
 
-@media (max-width: 960px) {
-  .grid li,
-  .grid li:nth-child(n + 4) {
-    grid-column: span 3;
+.card:focus-visible h3 {
+  opacity: 0;
+}
+
+.card:focus-visible .more {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .card:hover img {
+    transform: scale(1.1);
   }
 
-  .grid li:last-child {
-    grid-column: 1 / -1;
+  .card:hover h3 {
+    opacity: 0;
   }
 
-  .card {
-    min-height: 340px;
+  .card:hover .more {
+    opacity: 1;
   }
 }
 
-@media (max-width: 600px) {
-  .grid li,
-  .grid li:nth-child(n + 4) {
-    grid-column: 1 / -1;
-  }
-
-  .card {
-    min-height: 320px;
-  }
-
-  .text {
-    padding: 24px;
+@media (max-width: 640px) {
+  .grid li {
+    width: 100%;
   }
 }

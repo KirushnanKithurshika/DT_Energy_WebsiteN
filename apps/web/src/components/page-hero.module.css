@@ -62,3 +62,27 @@
     object-position: 72% center;
   }
 }
+
+.hero[data-bright="true"] {
+  background: #ffa500;
+  min-height: clamp(430px, 38vw, 600px);
+  padding-block: 270px clamp(32px, 3.4vw, 52px);
+}
+
+/* On a narrow phone the photo is lower than the header, so that no letter is cut off. */
+.hero[data-bright="true"] .photo {
+  height: min(100%, 112vw);
+  object-position: center;
+}
+
+.hero[data-bright="true"]::before {
+  background: linear-gradient(transparent 52%, rgb(96 38 0 / 0.72) 88%);
+}
+
+.hero[data-bright="true"] h1 {
+  max-width: none;
+  font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.8rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-align: center;
+}

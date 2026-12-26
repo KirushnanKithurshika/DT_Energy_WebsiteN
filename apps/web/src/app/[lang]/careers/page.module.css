@@ -1,52 +1,25 @@
-.layout {
+.content {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: start;
-  gap: clamp(40px, 4vw, 56px) clamp(36px, 6vw, 88px);
-  padding-block: var(--section-space);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(56px, 6vw, 88px);
+  padding-block: clamp(40px, 5vw, 64px) var(--section-space);
 }
 
-.layout h2 {
-  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem);
-}
-
-/* Above both columns, so that their headings and boxes start at the same height. */
 .lead {
-  grid-column: 1 / -1;
-  max-width: 46em;
   color: var(--blue);
-  font-size: 1.2rem;
-  line-height: 1.5;
-}
-
-.job {
-  margin-top: 24px;
-  padding: clamp(24px, 3vw, 36px);
-  border-radius: var(--leaf);
-  background: var(--lavender);
-}
-
-.job h3 {
-  font-size: 1.4rem;
-}
-
-.job > p {
-  margin-top: 6px;
-  color: var(--ink-soft);
-}
-
-.job dl {
-  display: grid;
-  gap: 16px;
-  margin: 24px 0 0;
-}
-
-.job dt {
+  font-size: 1.15rem;
   font-weight: 650;
 }
 
-.job dd {
-  margin: 0;
+/* One column, so that the form reads from top to bottom. */
+.apply {
+  width: min(100%, 640px);
+  margin-inline: auto;
+}
+
+.apply h2 {
+  text-align: center;
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem);
 }
 
 .apply h2 + * {
@@ -54,8 +27,12 @@
   border: 1px solid var(--lavender-strong);
 }
 
-@media (max-width: 1040px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
+.apply form {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 640px) {
+  .apply h2 {
+    font-size: clamp(1.4rem, 7.4vw, 1.7rem);
   }
 }

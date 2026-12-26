@@ -13,7 +13,18 @@
   grid-column: span 2;
 }
 
-.grid button {
+.squares {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.squares li {
+  aspect-ratio: 1;
+}
+
+.grid button,
+.squares button {
   position: relative;
   display: block;
   width: 100%;
@@ -30,8 +41,14 @@
   border-radius: var(--leaf);
 }
 
+.squares button {
+  border: 2px solid #fff;
+  border-radius: 4px;
+}
+
 /* Some photos carry the company logo at the top, so the crop keeps the top edge. */
-.grid img {
+.grid img,
+.squares img {
   object-fit: cover;
   object-position: top;
   transition: transform 0.4s;
@@ -41,7 +58,8 @@
   object-position: center 40%;
 }
 
-.grid button:hover img {
+.grid button:hover img,
+.squares button:hover img {
   transform: scale(1.04);
 }
 

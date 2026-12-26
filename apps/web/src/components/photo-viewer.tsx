@@ -4,18 +4,25 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { fill, type Messages } from "@dt-energy/shared";
-import type { Photo } from "./project-gallery";
 import styles from "./photo-viewer.module.css";
+
+interface Photo {
+  file: string;
+  alt: string;
+}
 
 /** A set of photos that open in full size over the page. */
 export function PhotoViewer({
   photos,
   label,
   text,
+  squares = false,
 }: {
   photos: readonly Photo[];
   label: string;
   text: Pick<Messages["projectsPage"], "enlarge" | "previous" | "next" | "close">;
+  /** Four equal squares, for a small card. */
+  squares?: boolean;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(0);
@@ -30,7 +37,7 @@ export function PhotoViewer({
 
   return (
     <>
-      <ul className={styles.grid} aria-label={label}>
+      <ul className={squares ? styles.squares : styles.grid} aria-label={label}>
         {photos.map(({ file, alt }, index) => (
           <li key={file}>
             <button

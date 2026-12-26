@@ -108,3 +108,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@media (max-width: 360px) {
+  .partner h2 {
+    font-size: 1.45rem;
+  }
+}

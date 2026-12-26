@@ -429,14 +429,24 @@ export const en = {
     title: "Our projects",
     text: "Solar systems we have designed and installed, and what they generate every month.",
     homeTitle: "Some of our finished solar projects",
-    homeText:
-      "Each rooftop system gives its owner a reliable, eco-friendly and cost-effective supply of power.",
+    /** The card of a project on the front page. */
+    card: {
+      system: "{size} kW rooftop solar panel installation",
+      city: "City",
+      units: "Units",
+      perMonth: "{units} a month",
+      benefitsTitle: "Key benefits",
+      benefits: [
+        "Reliable energy supply",
+        "Eco-friendly solution",
+        "Cost-effective power generation",
+      ],
+    },
     allPhotos: "See the full gallery",
     /** The space around the number belongs to the sentence, so the order can change. */
     name: "{size} kW in {city}",
     monthlyUnits: "{units} units a month",
     photosOf: "Photos of the {city} project",
-    showPhoto: "Show photo {number} of {total}",
     enlarge: "Enlarge photo: {photo}",
     previous: "Previous photo",
     next: "Next photo",
@@ -751,10 +761,19 @@ export const en = {
   },
 
   careersPage: {
-    title: "Join the green revolution",
+    title: "Join the green revolution with DT Energy 🌱",
     text: "Help us make renewable energy accessible to everyone in Sri Lanka.",
     lead: "We are looking for passionate people to join our growing team. If you want to work with solar installations and energy storage in an innovative company, we would like to hear from you.",
     openPositions: "Open positions",
+    columns: {
+      position: "Job title",
+      type: "Job type",
+      location: "Location",
+      requirements: "Requirements",
+    },
+    /** The button that opens and closes the requirements of a job. */
+    show: "Show",
+    hide: "Close",
     applyTitle: "Apply for a position",
   },
 
