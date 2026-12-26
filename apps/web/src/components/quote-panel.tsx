@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { hasBackend } from "@/lib/api";
 import styles from "./calculator.module.css";
+import { QuoteContact } from "./contact-panel";
 import type { FormText } from "./form-text";
 import { QuoteForm } from "./quote-form";
 
-/** The form that a calculator opens, with a message about its result. */
+/** What a calculator opens to ask for a quote, with a message about its result. */
 export function QuotePanel({
   title,
   text,
@@ -21,13 +23,17 @@ export function QuotePanel({
 
   useEffect(() => {
     ref.current?.scrollIntoView();
-    ref.current?.querySelector("input")?.focus({ preventScroll: true });
+    ref.current?.querySelector<HTMLElement>("input, a")?.focus({ preventScroll: true });
   }, []);
 
   return (
     <section ref={ref} className={styles.quote}>
       <h2>{title}</h2>
-      <QuoteForm text={text} initialMessage={message} submitLabel={submitLabel} />
+      {hasBackend ? (
+        <QuoteForm text={text} initialMessage={message} submitLabel={submitLabel} />
+      ) : (
+        <QuoteContact text={text} message={message} />
+      )}
     </section>
   );
 }

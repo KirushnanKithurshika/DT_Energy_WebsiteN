@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { company, languages, messages } from "@dt-energy/shared";
-import { getLanguage } from "./language";
+import { company, languages } from "@dt-energy/shared";
+import { getLanguage, getMessages } from "./language";
 import { pathTo, type PageId } from "./paths";
 
 /** The title, description and language versions that search engines and shared links show. */
 export async function pageMetadata(page: PageId): Promise<Metadata> {
   const language = await getLanguage();
-  const { pages, tagline } = messages[language];
+  const { pages, tagline } = await getMessages();
   const { title, description } = pages[page];
   const path = pathTo(page, language);
 

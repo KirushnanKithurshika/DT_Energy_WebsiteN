@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { company } from "@dt-energy/shared";
+import { ContactLink } from "@/components/contact-link";
 import { PageHero } from "@/components/page-hero";
 import { Quote } from "@/components/quote";
 import { WhatsAppIcon } from "@/components/social-icons";
@@ -30,16 +31,8 @@ export default async function ContactPage() {
         image="/images/pages/contact.webp"
       />
       <address className={`container ${styles.contacts}`}>
-        {contacts.map(({ icon: Icon, label, text, href }) => (
-          <a key={label} href={href}>
-            <span className={styles.icon} aria-hidden="true">
-              <Icon size={22} />
-            </span>
-            <span>
-              <strong>{label}</strong>
-              {text}
-            </span>
-          </a>
+        {contacts.map((contact) => (
+          <ContactLink key={contact.label} {...contact} />
         ))}
       </address>
       <div className={styles.quote}>

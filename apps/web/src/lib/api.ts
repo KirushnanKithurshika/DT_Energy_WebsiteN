@@ -12,10 +12,28 @@ import {
 /** People never see this field. Programs that send spam fill it in. */
 export const trapField = "website";
 
+const backend = process.env.NEXT_PUBLIC_API_URL;
+
+/** Without the backend there are no forms and no weather, so the website shows other ways to reach the company. */
+export const hasBackend = Boolean(backend);
+
 function addressOf(path: string): URL {
-  const backend = process.env.NEXT_PUBLIC_API_URL;
   if (!backend) throw new Error("Set NEXT_PUBLIC_API_URL to use the backend.");
   return new URL(path, backend);
+}
+
+let wokenAt = 0;
+
+/**
+ * Call this when somebody starts to fill in a form. After a quiet time the forms service needs about five seconds to
+ * start, so it can do that while they type. It stays awake for some minutes.
+ */
+export function wakeBackend() {
+  const now = Date.now();
+  if (!hasBackend || now - wokenAt < 5 * 60_000) return;
+  wokenAt = now;
+  // If this fails, sending the form shows the problem.
+  fetch(addressOf("/actuator/health/liveness"), { mode: "no-cors" }).catch(() => {});
 }
 
 /** Sends a form to the backend. Returns the fields that the backend refused, if there are any. */

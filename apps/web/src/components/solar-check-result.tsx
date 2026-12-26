@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { CircleCheck, CircleQuestionMark, CloudSun, TriangleAlert } from "lucide-react";
 import { fill, type Messages, type SolarCheck, type SolarOutput } from "@dt-energy/shared";
+import { hasBackend } from "@/lib/api";
 import { formatQuantity } from "@/lib/numbers";
 import calculatorStyles from "./calculator.module.css";
 import styles from "./solar-check.module.css";
@@ -59,6 +60,8 @@ function Verdict({
 }) {
   const { verdict, daily, days, measuredDays, weather } = system;
   const Icon = icons[verdict];
+  // Without the weather, customers have to decide for themselves if it was the reason.
+  const mayBeFaulty = verdict === "low" || (verdict === "unsure" && !hasBackend);
   const size = formatQuantity(system.capacityKw);
   const units = formatQuantity(system.units);
   const [beforeUnits, afterUnits] = text.unitsADay.split("{units}");
@@ -103,7 +106,7 @@ function Verdict({
         </>
       )}
       <p>{fill(text.advice[verdict], { size, units })}</p>
-      {verdict === "low" && (
+      {mayBeFaulty && (
         <>
           <ul className={styles.causes}>
             {text.causes.map((cause) => (

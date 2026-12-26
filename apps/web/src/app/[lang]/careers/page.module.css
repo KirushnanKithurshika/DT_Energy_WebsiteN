@@ -47,7 +47,7 @@
   margin: 0;
 }
 
-.apply form {
+.apply h2 + * {
   margin-top: 24px;
   border: 1px solid var(--lavender-strong);
 }

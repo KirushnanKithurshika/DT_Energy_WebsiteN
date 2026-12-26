@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { validateQuote, type FieldErrors, type QuoteField } from "@dt-energy/shared";
-import { sendQuote } from "@/lib/api";
+import { sendQuote, wakeBackend } from "@/lib/api";
 import {
   focusFirstError,
   FormField,
@@ -86,7 +86,13 @@ export function QuoteForm({
   }
 
   return (
-    <form ref={formRef} className={styles.form} onSubmit={handleSubmit} noValidate>
+    <form
+      ref={formRef}
+      className={styles.form}
+      onFocus={wakeBackend}
+      onSubmit={handleSubmit}
+      noValidate
+    >
       {fields.map(({ name, type, autoComplete, optional }) => {
         const error = errors[name];
         return (

@@ -169,6 +169,34 @@ export const en = {
     applicationFailed: "We couldn’t send your application.",
   },
 
+  /** Used while the website has no address for the backend, so no forms and no weather. */
+  withoutBackend: {
+    quoteLead:
+      "Message, call or email us, and our friendly team will guide you every step of the way.",
+    quoteText: "Tell us about your home or business, and we will prepare your quote.",
+    /** Above a message about the result of a calculator. */
+    readyText:
+      "WhatsApp and email open with this message. Add your name and address, then send it.",
+    quoteSubject: "Quote request",
+    quoteMessage: "Hello DT Energy, I would like a quote.",
+    jobText:
+      "Email us your resume, and a cover letter if you have one. Tell us the position, your phone number and when you can start.",
+    jobSubject: "Job application",
+    solarCheck: {
+      description:
+        "Find out if your solar system is working well. Enter the units it made or use a screenshot, and we compare them with what a good system makes.",
+      text: "Is your solar system working well? Enter its size and the units it made, or use a screenshot from your inverter app. We compare them with what a good system makes.",
+      districtHint: "Where your system is.",
+      unsure: "It depends on the weather",
+      unsureAdvice:
+        "Rain or clouds may be the reason. If those days were sunny, look at these first:",
+      weatherMethod:
+        "From 5 to 15 units, rain or clouds may be the reason. If those days were sunny, the system needs a check.",
+      estimateMethod:
+        "This is an estimate. Shade and the direction of the roof matter too, and only a visit can find a fault.",
+    },
+  },
+
   errors: {
     nameMissing: "Enter your name.",
     phoneMissing: "Enter your phone number.",

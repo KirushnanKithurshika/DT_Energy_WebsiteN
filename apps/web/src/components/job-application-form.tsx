@@ -13,7 +13,7 @@ import {
   type JobApplicationField,
   type Messages,
 } from "@dt-energy/shared";
-import { sendJobApplication } from "@/lib/api";
+import { sendJobApplication, wakeBackend } from "@/lib/api";
 import {
   focusFirstError,
   FormField,
@@ -118,7 +118,13 @@ export function JobApplicationForm({
   }
 
   return (
-    <form ref={formRef} className={styles.form} onSubmit={handleSubmit} noValidate>
+    <form
+      ref={formRef}
+      className={styles.form}
+      onFocus={wakeBackend}
+      onSubmit={handleSubmit}
+      noValidate
+    >
       <FormField id="job-name" label={text.name} error={errorText("name")}>
         {(control) => (
           <input

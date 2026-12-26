@@ -1,7 +1,9 @@
 import { jobIds, messages } from "@dt-energy/shared";
+import { JobContact } from "@/components/contact-panel";
 import { getFormText } from "@/components/form-text";
 import { JobApplicationForm } from "@/components/job-application-form";
 import { PageHero } from "@/components/page-hero";
+import { hasBackend } from "@/lib/api";
 import { getMessages } from "@/lib/language";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
@@ -10,6 +12,7 @@ export const generateMetadata = () => pageMetadata("careers");
 
 export default async function CareersPage() {
   const { careersPage, jobs } = await getMessages();
+  const formText = await getFormText();
   return (
     <>
       <PageHero
@@ -40,11 +43,11 @@ export default async function CareersPage() {
         </section>
         <section id="apply" className={styles.apply}>
           <h2>{careersPage.applyTitle}</h2>
-          <JobApplicationForm
-            text={await getFormText()}
-            jobs={jobs}
-            englishJobs={messages.en.jobs}
-          />
+          {hasBackend ? (
+            <JobApplicationForm text={formText} jobs={jobs} englishJobs={messages.en.jobs} />
+          ) : (
+            <JobContact text={formText} />
+          )}
         </section>
       </div>
     </>

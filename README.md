@@ -85,11 +85,11 @@ Sri Lanka:
 
 From 1 to 3 units, rain or clouds may be the reason. With half the sunshine of a normal day, half the units are enough,
 so 1.5 for each kW. With less than that, the system needs a check. When the weather of those days isn't known yet, or
-when the backend can't be reached, the result says that we can't be sure.
+when the forms service can't be reached, the result says that we can't be sure.
 
-NASA's satellites measure the sunshine, and the backend reads it twice a day. A day arrives about five days late. Until
-then, it counts like the other days that the customer entered. The data is free, also for companies, under the licence
-CC BY 4.0. That licence asks for the credit to NASA POWER in the result, so keep it.
+NASA's satellites measure the sunshine, and the forms service asks NASA for it at each check. A day arrives about five
+days late. Until then, it counts like the other days that the customer entered. The data is free, also for companies,
+under the licence CC BY 4.0. That licence asks for the credit to NASA POWER in the result, so keep it.
 
 NASA measures areas of about 110 km, so its sunshine can differ from the sunshine on one roof. Compared with finer
 weather data for 2022, a system that makes 4 units for each kW on normal days gets a wrong "needs a check" for 4 of 100
@@ -163,8 +163,12 @@ The quote and job application forms send to a small service on AWS Lambda, which
 backend has the same addresses and can replace it. The website finds the service and the visitor statistics through the
 settings in `apps/web/.env.example`. They are read when the site is built, so build it again after a change.
 
-Without the service's address the forms send nothing and ask visitors to call or use WhatsApp. The calculators still
-work. The solar system check uses normal weather, and says so.
+AWS stops the service when nobody uses it for some minutes, and needs about five seconds to start it again. So the
+website wakes it with `wakeBackend` when a visitor enters the first field of a form or of the solar system check.
+
+Without the service's address the website shows WhatsApp, phone and email in place of the forms, and the solar system
+check leaves the weather to the customer. The texts for that are in `withoutBackend` in the messages. The forms and the
+real weather come back by themselves when the site is built with the address.
 
 ## Hosting
 
@@ -172,8 +176,8 @@ GitHub Pages shows the website from the `gh-pages` branch of this repository. Ev
 never add the backend, passwords or customer details here.
 
 A change to the `main` branch goes online by itself after a few minutes, through `.github/workflows/website.yml`. The
-file has the website's settings, and publishes nothing while the address for the forms is missing. To bring back an
-older version, undo the last commit of `gh-pages`.
+file has the website's settings, with the address of the forms service. To bring back an older version, undo the last
+commit of `gh-pages`.
 
 `apps/web/public/` has two files that GitHub Pages needs: `CNAME` keeps the domain, and without `.nojekyll` it would
 leave out the folder `_next`.

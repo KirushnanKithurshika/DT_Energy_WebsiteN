@@ -13,7 +13,7 @@ import {
   type Messages,
   type SolarOutputField,
 } from "@dt-energy/shared";
-import { fetchSunshine } from "@/lib/api";
+import { fetchSunshine, wakeBackend } from "@/lib/api";
 import { formatQuantity } from "@/lib/numbers";
 import calculatorStyles from "./calculator.module.css";
 import { focusFirstError, FormField } from "./form";
@@ -128,7 +128,13 @@ export function SolarCheck({
 
   return (
     <div className={calculatorStyles.layout}>
-      <form ref={formRef} className={styles.form} onSubmit={handleSubmit} noValidate>
+      <form
+        ref={formRef}
+        className={styles.form}
+        onFocus={wakeBackend}
+        onSubmit={handleSubmit}
+        noValidate
+      >
         <PictureField text={text} optional={formText.optional} onRead={fillIn} />
 
         <FormField

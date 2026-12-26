@@ -1,5 +1,7 @@
 import { Check } from "lucide-react";
+import { hasBackend } from "@/lib/api";
 import { getMessages } from "@/lib/language";
+import { QuoteContact } from "./contact-panel";
 import { ContactSentence } from "./contact-sentence";
 import { QuoteForm } from "./quote-form";
 import { getFormText } from "./form-text";
@@ -7,6 +9,7 @@ import styles from "./quote.module.css";
 
 export async function Quote() {
   const { quote, messageOnWhatsApp } = await getMessages();
+  const formText = await getFormText();
   return (
     <section className={styles.section} id="quote">
       <div className={styles.panel}>
@@ -21,11 +24,13 @@ export async function Quote() {
               </li>
             ))}
           </ul>
-          <p>
-            <ContactSentence text={quote.questions} whatsAppText={messageOnWhatsApp} />
-          </p>
+          {hasBackend && (
+            <p>
+              <ContactSentence text={quote.questions} whatsAppText={messageOnWhatsApp} />
+            </p>
+          )}
         </div>
-        <QuoteForm text={await getFormText()} />
+        {hasBackend ? <QuoteForm text={formText} /> : <QuoteContact text={formText} />}
       </div>
     </section>
   );

@@ -14,7 +14,7 @@ concurrency:
   group: website
 
 env:
-  # Explained in apps/web/.env.example. Without the first one the forms can't send, so nothing goes online.
+  # Explained in apps/web/.env.example. Without the first one the website has no forms, but other ways to get in touch.
   NEXT_PUBLIC_API_URL: ""
   NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN: ""
 
@@ -25,7 +25,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check the settings
-        run: test -n "$NEXT_PUBLIC_API_URL" || { echo "::error::Fill in NEXT_PUBLIC_API_URL in this file."; exit 1; }
+        if: env.NEXT_PUBLIC_API_URL == ''
+        run: echo "::warning::NEXT_PUBLIC_API_URL is empty in website.yml, so the website goes online without its forms."
 
       - uses: actions/checkout@v6
 
