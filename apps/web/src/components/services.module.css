@@ -78,6 +78,12 @@
   max-width: 26em;
   font-size: 1rem;
   line-height: 1.5;
+  text-align-last: center;
+}
+
+.more p:is(:lang(ta), :lang(si)) {
+  text-align: center;
+  hyphens: manual;
 }
 
 .card:focus-visible h3 {

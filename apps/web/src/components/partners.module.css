@@ -16,5 +16,10 @@
 .text p {
   margin-top: 16px;
   color: var(--ink-soft);
-  text-wrap: balance;
+  text-align-last: center;
+}
+
+.text p:is(:lang(ta), :lang(si)) {
+  text-align: center;
+  hyphens: manual;
 }

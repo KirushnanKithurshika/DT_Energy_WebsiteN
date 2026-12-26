@@ -70,6 +70,16 @@
     font-weight: 700;
   }
 
+  /* Straight on both sides. In a list, only the items that are nothing but text. */
+  p,
+  dd,
+  blockquote,
+  li:not(:has(*)) {
+    text-align: justify;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 2 3;
+  }
+
   ul {
     padding: 0;
     list-style: none;
@@ -186,6 +196,17 @@
   h3 {
     letter-spacing: 0;
     line-height: 1.35;
+  }
+
+  /* Their long words would leave wide gaps between the words of a narrow column. */
+  @media (max-width: 1240px) {
+    p,
+    dd,
+    blockquote,
+    li:not(:has(*)) {
+      text-align: start;
+      hyphens: manual;
+    }
   }
 
   h1 {

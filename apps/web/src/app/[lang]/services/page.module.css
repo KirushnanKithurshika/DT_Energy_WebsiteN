@@ -85,6 +85,13 @@
   color: var(--ink-soft);
 }
 
+/* These columns are too narrow for the long words of Tamil and Sinhala. */
+.systems p:is(:lang(ta), :lang(si)),
+.points p:is(:lang(ta), :lang(si)) {
+  text-align: start;
+  hyphens: manual;
+}
+
 /* The same columns as the diagrams above them, or four when there are more points. */
 .points {
   display: grid;
