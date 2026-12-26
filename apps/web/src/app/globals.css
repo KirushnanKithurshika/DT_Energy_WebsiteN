@@ -7,6 +7,10 @@
   --leaf: 6px 48px 6px 48px;
   --leaf-small: 4px 18px 4px 18px;
   --gutter: clamp(20px, 5vw, 72px);
+  /* From the side of the screen to the text and pictures. For elements as wide as the screen. */
+  --content-edge: max(var(--gutter), (100% - 1240px) / 2);
+  /* How far the header and the panels reach past that edge, so that what they contain lines up with it. */
+  --bleed: min(3vw, 44px);
   --section-space: clamp(72px, 9vw, 128px);
 }
 
@@ -50,10 +54,6 @@
   ul,
   address {
     margin: 0;
-  }
-
-  p {
-    text-wrap: pretty;
   }
 
   h1,

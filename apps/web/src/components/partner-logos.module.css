@@ -17,3 +17,50 @@
   padding: 18px 16px;
   object-fit: contain;
 }
+
+/* As wide as the blue panels, so that the cards line up with the text above and below. */
+.band {
+  margin-inline: calc(-1 * var(--bleed));
+  padding: clamp(32px, 4vw, 52px) var(--bleed);
+  border-radius: 8px;
+  background: var(--aubergine) center / cover no-repeat;
+}
+
+.band[data-photo="brands"] {
+  background-image: url("/images/partners/brands.webp");
+}
+
+.band[data-photo="banks"] {
+  background-image: url("/images/partners/banks.webp");
+}
+
+.band .logos {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(20px, 3.4vw, 50px) clamp(14px, 4vw, 56px);
+}
+
+.band .logos li {
+  height: auto;
+  aspect-ratio: 2;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.28);
+}
+
+.band .logos img {
+  padding: 8% 9%;
+}
+
+@media (max-width: 860px) {
+  .band {
+    margin-inline: 0;
+    padding-inline: clamp(16px, 5vw, 40px);
+  }
+}
+
+@media (max-width: 640px) {
+  .band .logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px clamp(16px, 8vw, 48px);
+  }
+}

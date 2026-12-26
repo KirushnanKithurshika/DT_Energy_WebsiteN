@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Check, Languages } from "lucide-react";
+import { Check, Globe } from "lucide-react";
 import { languageNames, languages, type Language } from "@dt-energy/shared";
 import { pageAt, pathTo } from "@/lib/paths";
 import styles from "./language-menu.module.css";
 
-/** A language symbol that opens links to the same page in each language. */
+/** A globe that opens links to the same page in each language. */
 export function LanguageMenu({
   language,
   label,
@@ -64,7 +64,7 @@ export function LanguageMenu({
           setOpen(!open);
         }}
       >
-        <Languages size={21} aria-hidden="true" />
+        <Globe size={22} aria-hidden="true" />
       </button>
       <nav id="language-menu" className={styles.list} data-open={open} aria-label={label}>
         {languages.map((other) => (

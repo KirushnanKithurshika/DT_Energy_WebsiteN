@@ -1,7 +1,7 @@
 .header {
   position: fixed;
   z-index: 10;
-  inset: 16px clamp(12px, 2vw, 28px) auto;
+  inset: 16px calc(var(--content-edge) - var(--bleed)) auto;
 }
 
 .bar {
@@ -10,10 +10,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  max-width: 1360px;
   height: 72px;
-  margin-inline: auto;
-  padding: 0 12px 0 32px;
+  padding: 0 var(--bleed);
   border-radius: 999px;
   background: #fff;
   box-shadow: 0 6px 30px rgb(31 10 38 / 0.16);
@@ -84,9 +82,9 @@
 }
 
 /* Tamil and Sinhala menus need more room than the English one. */
-@media (min-width: 1281px) {
+@media (min-width: 1361px) {
   :global(:root:is(:lang(ta), :lang(si))) .nav {
-    gap: clamp(14px, 1.4vw, 24px);
+    gap: clamp(14px, 1.2vw, 18px);
   }
 
   :global(:root:is(:lang(ta), :lang(si))) .nav a {
@@ -94,20 +92,9 @@
   }
 }
 
-@media (min-width: 1281px) and (max-width: 1360px) {
-  :global(:root:lang(ta)) .actions {
-    gap: 10px;
-  }
-
-  :global(:root:lang(ta)) .quote {
-    padding-inline: 18px;
-  }
-}
-
-@media (max-width: 1280px) {
+@media (max-width: 1360px) {
   .bar {
     height: 64px;
-    padding: 0 10px 0 22px;
   }
 
   .logo img {
@@ -162,7 +149,8 @@
 @media (max-width: 520px) {
   .bar {
     gap: 8px;
-    padding: 0 8px 0 16px;
+    /* The menu symbol is 9px narrower than its button. */
+    padding-right: calc(var(--bleed) - 9px);
   }
 
   .logo img {

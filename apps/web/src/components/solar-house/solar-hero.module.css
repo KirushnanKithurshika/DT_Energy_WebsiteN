@@ -5,7 +5,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   column-gap: clamp(16px, 3vw, 48px);
   min-height: min(100svh, 860px);
-  padding: 96px max(var(--gutter), (100% - 1240px) / 2) 0;
+  padding: 96px var(--content-edge) 0;
   overflow: hidden;
   border-bottom-right-radius: clamp(72px, 14vw, 200px);
   /* The colours of the picture, for the moment before it has loaded. */

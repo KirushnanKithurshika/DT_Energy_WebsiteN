@@ -21,8 +21,8 @@ export default async function CareersPage() {
         image="/images/pages/careers.webp"
       />
       <div className={`container ${styles.layout}`}>
-        <section className={styles.openings}>
-          <p className={styles.lead}>{careersPage.lead}</p>
+        <p className={styles.lead}>{careersPage.lead}</p>
+        <section>
           <h2>{careersPage.openPositions}</h2>
           {jobIds.map((id) => (
             <article key={id} className={styles.job}>

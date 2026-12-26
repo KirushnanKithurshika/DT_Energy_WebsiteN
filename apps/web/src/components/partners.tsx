@@ -1,6 +1,6 @@
 import { banks, equipmentBrands, type Partner } from "@dt-energy/shared";
 import { getMessages } from "@/lib/language";
-import { PartnerLogos } from "./partner-logos";
+import { PartnerBand } from "./partner-logos";
 import styles from "./partners.module.css";
 
 export async function Partners() {
@@ -37,12 +37,12 @@ function PartnerGroup({
   folder: "brands" | "banks";
 }) {
   return (
-    <div className={styles.group}>
+    <div>
       <div className={styles.text}>
         <h2>{title}</h2>
         <p>{text}</p>
       </div>
-      <PartnerLogos partners={partners} folder={folder} />
+      <PartnerBand partners={partners} folder={folder} />
     </div>
   );
 }

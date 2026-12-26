@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { banks, services, systemTypes } from "@dt-energy/shared";
 import { PageHero } from "@/components/page-hero";
-import { PartnerLogos } from "@/components/partner-logos";
+import { PartnerBand } from "@/components/partner-logos";
 import { QuotePrompt } from "@/components/quote-prompt";
 import { getMessages } from "@/lib/language";
 import { pageMetadata } from "@/lib/metadata";
@@ -54,7 +54,7 @@ async function ServiceSection({ id, image }: (typeof services)[number]) {
 
         {id === "solar-installation" && <SystemTypes />}
 
-        <PointList className={styles.points}>
+        <PointList className={styles.points} data-columns={points.length > 3 ? 4 : 3}>
           {points.map((point) => (
             <li key={point.title}>
               <h3>{point.title}</h3>
@@ -66,7 +66,7 @@ async function ServiceSection({ id, image }: (typeof services)[number]) {
         {id === "financing" && (
           <div className={styles.banks}>
             <h3>{text.servicesPage.banksTitle}</h3>
-            <PartnerLogos partners={banks} folder="banks" />
+            <PartnerBand partners={banks} folder="banks" />
           </div>
         )}
       </div>

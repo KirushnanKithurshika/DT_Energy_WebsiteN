@@ -6,6 +6,7 @@
 .output strong {
   color: var(--purple);
   font-size: 1.6rem;
+  white-space: nowrap;
   font-weight: 700;
   letter-spacing: -0.02em;
 }

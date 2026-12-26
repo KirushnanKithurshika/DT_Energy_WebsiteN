@@ -12,7 +12,7 @@ export async function About() {
           src="/images/about-collage.webp"
           alt={about.imageAlt}
           width={1100}
-          height={993}
+          height={984}
         />
         <div className={styles.text}>
           <h2>{about.title}</h2>
